@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pairing cyze</title>
+<meta name="theme-color" content="#dfe8f1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#26303d;--soft:#697689;--rose:#cc5b82;--edge:rgba(255,255,255,.8)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;padding:20px 16px;font:15px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:#e4ebf2}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.bg i{position:absolute;border-radius:50%;filter:blur(64px);animation:float 22s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:60vmax;height:60vmax;left:-20vmax;top:-22vmax;background:#aecbe8}
+.bg i:nth-child(2){width:46vmax;height:46vmax;right:-16vmax;top:12vh;background:#f2bfd0;animation-delay:-8s}
+.bg i:nth-child(3){width:40vmax;height:40vmax;left:12vw;bottom:-24vmax;background:#f5ddb4;animation-delay:-15s}
+@keyframes float{to{transform:translate(5vw,4vh) scale(1.08)}}
+.card{width:min(100%,460px);padding:30px 26px 26px;border-radius:32px;border:1px solid var(--edge);
+ background:linear-gradient(150deg,rgba(255,255,255,.66),rgba(255,255,255,.34) 50%,rgba(255,255,255,.26));
+ backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);
+ box-shadow:inset 0 1px 0 #fff,inset 0 -10px 24px rgba(255,255,255,.16),0 18px 50px rgba(52,72,104,.14)}
+.logo{font:italic 500 17px Fraunces,serif;color:var(--rose);margin-bottom:10px}
+h1{font:500 32px/1.15 Fraunces,serif;margin-bottom:8px}
+h1 em{color:var(--rose)}
+.lead{color:var(--soft);margin-bottom:22px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.42);border-radius:999px;padding:4px;margin-bottom:16px}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;text-align:center;padding:10px;border-radius:999px;font-weight:600;color:var(--soft);cursor:pointer;transition:.2s}
+.seg input:checked+span{background:#fff;color:var(--ink);box-shadow:0 3px 10px rgba(52,72,104,.14)}
+.seg input:focus-visible+span,input:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+label.f{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.num{display:flex;align-items:center;border-radius:16px;border:1px solid var(--edge);background:rgba(255,255,255,.62);box-shadow:inset 0 2px 5px rgba(52,72,104,.08);margin-bottom:6px}
+.num b{padding:0 4px 0 15px;font-weight:600;color:var(--soft)}
+.num input{flex:1;min-width:0;border:0;background:none;font:600 17px 'Plus Jakarta Sans',sans-serif;color:var(--ink);padding:13px 15px 13px 4px;outline:none;letter-spacing:.3px}
+.num:focus-within{outline:2px solid var(--rose);outline-offset:2px}
+.hint{font-size:12.5px;color:var(--soft);margin-bottom:18px}
+.go{width:100%;font:600 15px 'Plus Jakarta Sans',sans-serif;color:#fff;background:var(--ink);border:0;border-radius:999px;padding:15px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 9px 22px rgba(38,48,61,.24);transition:transform .15s}
+.go:active{transform:scale(.98)}.go:disabled{opacity:.55;cursor:default}
+.err{color:#b3365a;font-size:13.5px;margin-top:12px;min-height:1.2em}
+.out{text-align:center}
+.out .what{color:var(--soft);margin-bottom:16px}
+.code{display:flex;justify-content:center;gap:4px;width:100%;margin:0 auto 6px;background:none;border:0;cursor:pointer;font-family:inherit}
+.code span{flex:1 1 0;min-width:0;max-width:38px;height:clamp(40px,12vw,50px);display:grid;place-items:center;font:700 clamp(18px,6vw,24px) ui-monospace,Menlo,monospace;border-radius:11px;background:rgba(255,255,255,.78);box-shadow:0 2px 7px rgba(52,72,104,.12),inset 0 -2px 0 rgba(52,72,104,.06)}
+.code i{align-self:center;color:var(--soft);font-style:normal;padding:0 1px}
+.copy{font-size:12.5px;color:var(--soft);margin-bottom:18px}
+.qrbox{width:min(270px,100%);aspect-ratio:1;margin:0 auto 18px;border-radius:22px;background:#fff;padding:10px;display:grid;place-items:center;box-shadow:0 8px 22px rgba(52,72,104,.12)}
+.qrbox img{width:100%;border-radius:12px}
+.wait{width:26px;height:26px;border-radius:50%;border:3px solid rgba(38,48,61,.15);border-top-color:var(--ink);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+ol{text-align:left;padding-left:22px;color:var(--soft);font-size:14px;display:grid;gap:4px;margin-bottom:18px}
+.again{background:none;border:0;font:600 13.5px 'Plus Jakarta Sans',sans-serif;color:var(--rose);cursor:pointer;padding:6px}
+.ok{font:500 56px Fraunces,serif;color:var(--rose);line-height:1;margin-bottom:10px}
+.foot{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.6);font-size:12px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:rgba(255,255,255,.4);border-radius:999px;padding:4px;margin:-6px 0 22px}
+.tabs button{font:600 12.5px 'Plus Jakarta Sans',sans-serif;color:var(--soft);background:none;border:0;border-radius:999px;padding:9px 2px;cursor:pointer;transition:.2s}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 3px 10px rgba(52,72,104,.14)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:6px 13px 6px 11px;border-radius:999px;background:rgba(255,255,255,.6);margin-bottom:18px}
+.pill:before{content:"";width:9px;height:9px;border-radius:50%;background:#d9a441}
+.pill.on:before{background:#3fa574;box-shadow:0 0 0 4px rgba(63,165,116,.2)}
+.pill.off:before{background:#c9566f}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.tile{padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff}
+.tile span{display:block;font-size:12px;color:var(--soft)}
+.tile b{font:500 26px Fraunces,serif}
+h2{font:500 17px Fraunces,serif;margin-bottom:10px}
+.feat{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
+.feat li{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.55);color:var(--ink)}
+.feat li small{color:var(--soft);font-weight:500;margin-left:3px}
+.check{display:flex;gap:8px;margin-bottom:6px}
+.check .num{flex:1;min-width:0;margin:0}
+.check button{flex:none}
+.check button{font:600 14px 'Plus Jakarta Sans',sans-serif;color:#fff;background:var(--ink);border:0;border-radius:16px;padding:0 18px;cursor:pointer}
+.res{font-size:13.5px;color:var(--soft);min-height:1.4em}
+.fld{display:grid;gap:5px;font-size:13px;font-weight:600;margin-bottom:12px}
+.fld input:not([type=checkbox]),.fld select{width:100%;font:16px 'Plus Jakarta Sans',sans-serif;color:var(--ink);padding:12px 15px;border-radius:15px;border:1px solid var(--edge);background:rgba(255,255,255,.62);box-shadow:inset 0 2px 5px rgba(52,72,104,.08);outline:none}
+.fld input:focus-visible,.fld select:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;margin:4px 0 18px}
+.ghost{display:block;margin:12px auto 0;background:none;border:0;font:600 13.5px 'Plus Jakarta Sans',sans-serif;color:var(--rose);cursor:pointer;padding:6px}
+.toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-160%);visibility:hidden;padding:10px 20px;border-radius:999px;font-weight:600;font-size:14px;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(52,72,104,.16);transition:.35s;max-width:92vw}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.hero{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.orb{width:54px;height:54px;flex:none;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#d9a441 60%);box-shadow:0 6px 18px rgba(217,164,65,.35),inset 0 -4px 8px rgba(0,0,0,.08)}
+.orb.on{background:radial-gradient(circle at 32% 28%,#fff,#3fa574 62%);box-shadow:0 6px 18px rgba(63,165,116,.38),inset 0 -4px 8px rgba(0,0,0,.08);animation:breathe 3s ease-in-out infinite}
+.orb.off{background:radial-gradient(circle at 32% 28%,#fff,#c9566f 62%);box-shadow:0 6px 18px rgba(201,86,111,.35),inset 0 -4px 8px rgba(0,0,0,.08)}
+@keyframes breathe{50%{transform:scale(1.07)}}
+.hero b{display:block;font:500 22px Fraunces,serif;line-height:1.2}
+.hero small{color:var(--soft)}
+.rows{border-radius:20px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.7);padding:4px 16px;margin-bottom:18px}
+.rows div{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid rgba(38,48,61,.07);font-size:14px}
+.rows div:last-child{border:0}.rows span{color:var(--soft)}.rows b{font-weight:600;text-align:right}
+.bar{height:8px;border-radius:9px;background:rgba(38,48,61,.1);overflow:hidden;margin:2px 0 18px}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#7fb6e4,#cc5b82);transition:width .5s}
+.tl{display:flex;gap:3px;margin-bottom:6px}
+.tl i{flex:1;height:22px;border-radius:5px;background:rgba(38,48,61,.1)}
+.tl i.up{background:#6dbf94}.tl i.down{background:#d77a90}
+.tlcap{display:flex;justify-content:space-between;font-size:11.5px;color:var(--soft);margin-bottom:20px}
+.nums{list-style:none;display:grid;gap:8px;margin-bottom:10px}
+.nums li{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:16px;background:rgba(255,255,255,.5);font-size:14px}
+.nums li i{width:9px;height:9px;border-radius:50%;background:#d9a441;flex:none}
+.nums li.online i{background:#3fa574}
+.nums li small{margin-left:auto;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<main class="card">
+  <p class="logo">cyze ୨୧</p>
+
+  <nav class="tabs" aria-label="Menu">
+    <button type="button" class="on" data-tab="pair">Pairing</button>
+    <button type="button" data-tab="dash">Dashboard</button>
+    <button type="button" data-tab="stat">Status</button>
+    <button type="button" data-tab="set">Pengaturan</button>
+  </nav>
+
+  <form id="form">
+    <h1>Sambungkan <em>nomormu</em></h1>
+    <p class="lead">Pilih cara yang paling gampang buatmu: kode atau QR.</p>
+    <div class="seg">
+      <label><input type="radio" name="method" value="code" checked><span>Pakai kode</span></label>
+      <label><input type="radio" name="method" value="qr"><span>Pakai QR</span></label>
+    </div>
+    <label class="f" for="number">Nomor WhatsApp</label>
+    <div class="num"><b>+</b><input id="number" name="number" inputmode="tel" autocomplete="tel" placeholder="62 812 3456 7890" required></div>
+    <p class="hint">Awali kode negara. Awalan 0 dianggap Indonesia (+62).</p>
+    <button class="go" id="go">Lanjut</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+
+  <section class="out" id="out" hidden>
+    <h1 id="title">Tinggal satu langkah</h1>
+    <p class="what" id="what"></p>
+    <button class="code" id="code" type="button" aria-label="Salin kode" hidden></button>
+    <p class="copy" id="copy" hidden>ketuk kode untuk menyalin</p>
+    <div class="qrbox" id="qrbox" hidden><div class="wait"></div></div>
+    <ol id="steps"></ol>
+    <button class="again" id="again" type="button">← ganti nomor</button>
+  </section>
+
+  <section class="out" id="done" hidden>
+    <div class="ok">♡</div>
+    <h1>Berhasil <em>tersambung</em></h1>
+    <p class="what" id="doneText"></p>
+    <p class="what">Coba kirim <b>.menu</b> ke botnya.</p>
+  </section>
+
+  <section id="dash" hidden>
+    <h1>Dashboard <em>cyze</em></h1>
+    <p class="lead">Kondisi bot sekarang.</p>
+    <span class="pill" id="pill">mengecek…</span>
+    <div class="tiles">
+      <div class="tile"><span>Nomor online</span><b id="tOnline">–</b></div>
+      <div class="tile"><span>Slot kosong</span><b id="tFree">–</b></div>
+      <div class="tile"><span>Bot aktif</span><b id="tUp">–</b></div>
+      <div class="tile"><span>Command dipakai</span><b id="tUsed">–</b></div>
+    </div>
+    <h2>Fitur</h2>
+    <ul class="feat">
+      <li>AI<small>20</small></li><li>Tools<small>25</small></li><li>Downloader<small>24</small></li>
+      <li>Sticker<small>20</small></li><li>Islami<small>15</small></li><li>Game<small>30</small></li>
+      <li>Grup<small>25</small></li><li>Anime<small>19</small></li>
+    </ul>
+    <h2>Cek status nomor</h2>
+    <form class="check" id="check">
+      <div class="num"><b>+</b><input id="cnum" inputmode="tel" placeholder="62 812 3456 7890" aria-label="Nomor yang dicek"></div>
+      <button>Cek</button>
+    </form>
+    <p class="res" id="cres" role="status"></p>
+  </section>
+
+  <section id="stat" hidden>
+    <h1>Status <em>bot</em></h1>
+    <div class="hero">
+      <div class="orb" id="orb"></div>
+      <div><b id="sTitle">Mengecek…</b><small id="sSub">tunggu sebentar</small></div>
+    </div>
+    <div class="rows">
+      <div><span>Respon server</span><b id="rPing">–</b></div>
+      <div><span>Bot aktif</span><b id="rUp">–</b></div>
+      <div><span>Nomor online</span><b id="rOn">–</b></div>
+      <div><span>Command aktif</span><b id="rCmd">–</b></div>
+      <div><span>Command dipakai</span><b id="rUsed">–</b></div>
+    </div>
+    <h2>Slot nomor <small id="slotTxt" style="font:500 13px 'Plus Jakarta Sans';color:var(--soft)"></small></h2>
+    <div class="bar"><i id="slotBar"></i></div>
+    <h2>Riwayat pengecekan</h2>
+    <div class="tl" id="tl" aria-hidden="true"></div>
+    <div class="tlcap"><span>lebih lama</span><span id="tlNote">sejak halaman dibuka</span><span>sekarang</span></div>
+    <div id="mine" hidden>
+      <h2>Nomor terhubung</h2>
+      <ul class="nums" id="nums"></ul>
+    </div>
+  </section>
+
+  <section id="set" hidden>
+    <h1>Pengaturan <em>bot</em></h1>
+    <form id="lock">
+      <p class="lead">Khusus pemilik bot. Masukkan kunci akses untuk membuka.</p>
+      <label class="f" for="key">Kunci akses</label>
+      <div class="num"><input id="key" type="password" autocomplete="off" placeholder="ACCESS_KEY dari bot" required style="padding-left:15px"></div>
+      <p class="hint">Sama dengan ACCESS_KEY di file .env bot.</p>
+      <button class="go">Buka</button>
+      <p class="err" id="lerr" role="alert"></p>
+    </form>
+    <form id="conf" hidden>
+      <p class="lead">Perubahan langsung berlaku di bot.</p>
+      <label class="fld">Nama bot <input name="botName" maxlength="30"></label>
+      <div class="two">
+        <label class="fld">Prefix <input name="prefix" maxlength="2"></label>
+        <label class="fld">Mode <select name="mode"><option value="public">Publik</option><option value="self">Self</option></select></label>
+      </div>
+      <div class="two">
+        <label class="fld">Nama owner <input name="ownerName" maxlength="30"></label>
+        <label class="fld">Nama admin <input name="adminName" maxlength="30"></label>
+      </div>
+      <label class="fld">Nomor owner <input name="ownerNumber" inputmode="tel" placeholder="628xxxxxxxxxx"></label>
+      <label class="fld">URL banner menu <input name="banner" type="url" placeholder="https://..."></label>
+      <label class="chk"><input type="checkbox" name="autoRead"> Tandai pesan masuk sebagai dibaca</label>
+      <button class="go">Simpan</button>
+      <button class="ghost" id="relock" type="button">Kunci lagi</button>
+    </form>
+  </section>
+
+  <p class="foot">Dengan menyambungkan, bot bisa membaca dan membalas chat di nomor itu. Kamu bisa menghapusnya kapan saja dari WhatsApp → Perangkat tertaut.</p>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $ = s => document.querySelector(s)
+const form = $('#form'), out = $('#out'), done = $('#done')
+let token = 0
+
+let pairView = 'form'
+function view (name) {
+  pairView = name
+  show(tab)
+}
+let tab = 'pair'
+function show (t) {
+  tab = t
+  form.hidden = t !== 'pair' || pairView !== 'form'
+  out.hidden = t !== 'pair' || pairView !== 'out'
+  done.hidden = t !== 'pair' || pairView !== 'done'
+  $('#dash').hidden = t !== 'dash'
+  $('#set').hidden = t !== 'set'
+  $('#stat').hidden = t !== 'stat'
+  document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === t))
+  if (t === 'dash') loadStats()
+  if (t === 'stat') loadStatus()
+  if (t === 'set' && !conf.dataset.ready) tryOpen(true)
+}
+document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => show(b.dataset.tab)))
+
+const uptime = ms => {
+  const m = Math.floor(ms / 60000)
+  return m < 60 ? `${m} mnt` : m < 1440 ? `${Math.floor(m / 60)} jam` : `${Math.floor(m / 1440)} hari`
+}
+async function loadStats () {
+  const pill = $('#pill')
+  try {
+    const d = await api('/api/public-stats')
+    pill.className = 'pill on'; pill.textContent = 'bot online'
+    $('#tOnline').textContent = d.online
+    $('#tFree').textContent = d.free
+    $('#tUp').textContent = uptime(d.uptime)
+    $('#tUsed').textContent = d.used
+  } catch (e) {
+    pill.className = 'pill off'; pill.textContent = 'bot tidak terjangkau'
+    for (const id of ['#tOnline', '#tFree', '#tUp', '#tUsed']) $(id).textContent = '–'
+  }
+}
+setInterval(() => { if (tab === 'dash' && !document.hidden) loadStats() }, 10000)
+
+const history = []
+let lastOk = 0
+async function loadStatus () {
+  const t0 = performance.now()
+  let d = null
+  try { d = await api('/api/public-stats') } catch {}
+  const ping = Math.round(performance.now() - t0)
+  history.push(!!d); if (history.length > 30) history.shift()
+  if (d) lastOk = Date.now()
+  $('#orb').className = 'orb ' + (d ? 'on' : 'off')
+  $('#sTitle').textContent = d ? 'Bot online' : 'Bot tidak terjangkau'
+  $('#sSub').textContent = d ? 'semua berjalan normal' : 'server mati atau BOT_URL salah'
+  $('#rPing').textContent = d ? `${ping} ms` : '–'
+  $('#rUp').textContent = d ? uptime(d.uptime) : '–'
+  $('#rOn').textContent = d ? `${d.online} dari ${d.total}` : '–'
+  $('#rCmd').textContent = d ? d.commands : '–'
+  $('#rUsed').textContent = d ? d.used : '–'
+  $('#slotTxt').textContent = d ? `${d.total}/${d.max} terpakai` : ''
+  $('#slotBar').style.width = d && d.max ? `${Math.min(100, d.total / d.max * 100)}%` : '0'
+  $('#tl').replaceChildren(...Array.from({ length: 30 }, (_, i) => {
+    const v = history[history.length - 30 + i]
+    return Object.assign(document.createElement('i'), { className: v === undefined ? '' : v ? 'up' : 'down' })
+  }))
+  // daftar nomor lengkap hanya kalau pemilik sudah membuka kunci di tab Pengaturan
+  const mine = $('#mine')
+  if (d && keep.get()) {
+    try {
+      const full = await authed('/api/status')
+      $('#nums').replaceChildren(...full.sessions.map(x => {
+        const li = document.createElement('li')
+        li.className = x.status === 'online' ? 'online' : ''
+        li.innerHTML = '<i></i><span></span><small></small>'
+        li.children[1].textContent = `+${x.number}`
+        li.children[2].textContent = x.status
+        return li
+      }))
+      if (!full.sessions.length) $('#nums').textContent = 'Belum ada nomor.'
+      mine.hidden = false
+    } catch { mine.hidden = true }
+  } else mine.hidden = true
+}
+setInterval(() => { if (tab === 'stat' && !document.hidden) loadStatus() }, 5000)
+
+let toastTimer
+function toast (t) {
+  const el = $('#toast'); el.textContent = t; el.classList.add('show')
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2400)
+}
+const mem = { key: '' }
+const keep = { get () { try { return sessionStorage.getItem('cyze_key') || mem.key } catch { return mem.key } }, set (v) { mem.key = v; try { v ? sessionStorage.setItem('cyze_key', v) : sessionStorage.removeItem('cyze_key') } catch {} } }
+const conf = $('#conf'), lock = $('#lock')
+const authed = (path, method = 'GET', body) => api(path, { method, headers: { 'content-type': 'application/json', 'x-access-key': keep.get() }, body: body && JSON.stringify(body) })
+
+function fill (c) {
+  for (const el of conf.elements) {
+    if (!el.name) continue
+    if (el.type === 'checkbox') el.checked = !!c[el.name]
+    else el.value = c[el.name] ?? ''
+  }
+}
+async function tryOpen (silent) {
+  if (!keep.get()) return
+  try {
+    fill(await authed('/api/settings'))
+    conf.dataset.ready = '1'
+    lock.hidden = true; conf.hidden = false
+  } catch (e) {
+    keep.set('')
+    if (!silent) $('#lerr').textContent = e.message
+  }
+}
+lock.addEventListener('submit', async e => {
+  e.preventDefault()
+  $('#lerr').textContent = ''
+  keep.set($('#key').value.trim())
+  await tryOpen(false)
+  $('#key').value = ''
+})
+conf.addEventListener('submit', async e => {
+  e.preventDefault()
+  const data = Object.fromEntries(new FormData(conf))
+  data.autoRead = conf.elements.autoRead.checked
+  try { fill(await authed('/api/settings', 'PUT', data)); toast('tersimpan ♡') } catch (err) { toast(err.message) }
+})
+$('#relock').addEventListener('click', () => {
+  keep.set(''); delete conf.dataset.ready
+  conf.hidden = true; lock.hidden = false
+})
+
+$('#check').addEventListener('submit', async e => {
+  e.preventDefault()
+  const n = $('#cnum').value.replace(/\D/g, '').replace(/^0/, '62')
+  const res = $('#cres')
+  if (n.length < 8) return (res.textContent = 'nomornya kependekan')
+  try {
+    const s = await api(`/api/public-session?number=${n}`)
+    res.textContent = s.status === 'online' ? `+${n} sedang online ♡` : `+${n}: ${s.status}`
+  } catch (err) {
+    res.textContent = /berakhir/.test(err.message) ? `+${n} belum tersambung` : err.message
+  }
+})
+
+async function api (path, opt) {
+  let r
+  try { r = await fetch(path, opt) } catch { throw new Error('koneksi bermasalah, coba lagi') }
+  const d = await r.json().catch(() => null)
+  if (!r.ok || !d) throw new Error(d?.error || 'terjadi kesalahan')
+  return d
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault()
+  $('#err').textContent = ''
+  const data = Object.fromEntries(new FormData(form))
+  data.number = data.number.replace(/\D/g, '')
+  if (data.number.length < 8) return ($('#err').textContent = 'nomornya kependekan')
+  $('#go').disabled = true
+  try {
+    const s = await api('/api/public-pair', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })
+    const my = ++token
+    $('#code').hidden = $('#copy').hidden = $('#qrbox').hidden = true
+    $('#what').textContent = 'Menyiapkan…'
+    $('#steps').replaceChildren()
+    view('out')
+    poll(s.number, data.method, my)
+  } catch (err) { $('#err').textContent = err.message }
+  $('#go').disabled = false
+})
+
+function render (s, method) {
+  if (s.code && method === 'code') {
+    const chars = s.code.replace(/-/g, '').split('')
+    const box = $('#code')
+    box.replaceChildren(...chars.flatMap((c, i) => {
+      const el = Object.assign(document.createElement('span'), { textContent: c })
+      return i === 4 ? [Object.assign(document.createElement('i'), { textContent: '–' }), el] : [el]
+    }))
+    box.dataset.code = chars.join('')
+    box.hidden = $('#copy').hidden = false
+    $('#what').textContent = 'Masukkan kode ini di WhatsApp:'
+  } else if (s.qr && method === 'qr') {
+    $('#qrbox').hidden = false
+    $('#qrbox').replaceChildren(Object.assign(document.createElement('img'), { src: s.qr, alt: 'QR pairing' }))
+    $('#what').textContent = 'Scan QR ini dari WhatsApp:'
+  } else {
+    $('#what').textContent = 'Menyiapkan…'
+    if (method === 'qr') { $('#qrbox').hidden = false }
+  }
+  const last = method === 'qr' ? 'Arahkan kamera ke QR di atas' : 'Pilih “Tautkan dengan nomor telepon”, lalu ketik kodenya'
+  $('#steps').replaceChildren(...['Buka WhatsApp → Perangkat tertaut', 'Ketuk “Tautkan perangkat”', last].map(t => Object.assign(document.createElement('li'), { textContent: t })))
+}
+
+async function poll (number, method, my) {
+  while (my === token) {
+    try {
+      const s = await api(`/api/public-session?number=${number}`)
+      if (my !== token) return
+      if (s.status === 'online') {
+        $('#doneText').textContent = `+${number} sudah terhubung.`
+        return view('done')
+      }
+      if (s.status === 'gagal') throw new Error('pairing gagal, coba lagi')
+      render(s, method)
+    } catch (err) {
+      if (my !== token) return
+      reset(/berakhir|gagal/.test(err.message) ? 'Waktu pairing habis atau gagal. Coba lagi ya.' : err.message)
+      return
+    }
+    await new Promise(r => setTimeout(r, 2500))
+  }
+}
+
+function reset (msg = '') {
+  token++
+  view('form')
+  $('#err').textContent = msg
+}
+$('#again').addEventListener('click', () => reset())
+$('#code').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#code').dataset.code); $('#copy').textContent = 'kode disalin ✓' } catch {}
+})
+</script>
+</body>
+</html>
